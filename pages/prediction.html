@@ -14,9 +14,6 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
     <style>
         * {
             font-family: 'Inter', sans-serif;
@@ -26,11 +23,7 @@
             transition: all 0.3s ease;
         }
 
-        .sidebar-item:hover {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-
+        .sidebar-item:hover,
         .sidebar-item.active {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
@@ -63,19 +56,6 @@
             outline: none;
             border-color: #2563eb;
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-        }
-
-        /* Dropzone */
-        .xray-dropzone {
-            border: 2px dashed #cbd5e1;
-            border-radius: 0.85rem;
-            background: #f8fafc;
-            transition: border-color 0.2s ease, background-color 0.2s ease;
-        }
-
-        .xray-dropzone.drag-over {
-            border-color: #2563eb;
-            background: #eff6ff;
         }
 
         /* Toggle Switch */
@@ -155,7 +135,7 @@
             <div class="p-6">
                 <!-- Logo -->
                 <div class="flex items-center space-x-3 mb-8">
-                    <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
+                    <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
                         <i class="fas fa-lungs text-white text-xl"></i>
                     </div>
                     <div>
@@ -166,11 +146,11 @@
 
                 <!-- User Info -->
                 <div class="flex items-center space-x-3 mb-6 p-3 bg-gray-50 rounded-lg">
-                    <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center text-white font-bold" id="userInitials">
-                        BG
+                    <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center text-white font-bold flex-shrink-0" id="userInitials">
+                        U
                     </div>
-                    <div>
-                        <div class="font-semibold text-gray-800" id="userName">Loading...</div>
+                    <div class="min-w-0">
+                        <div class="font-semibold text-gray-800 truncate" id="userName">Loading...</div>
                         <div class="text-xs text-gray-500">Patient</div>
                     </div>
                 </div>
@@ -178,23 +158,23 @@
                 <!-- Navigation -->
                 <nav class="space-y-2">
                     <a href="dashboard.html" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-600 hover:text-white">
-                        <i class="fas fa-home w-6"></i>
+                        <i class="fas fa-home w-6 text-center"></i>
                         <span>Dashboard</span>
                     </a>
                     <a href="prediction.html" class="sidebar-item active flex items-center space-x-3 px-4 py-3 rounded-lg">
-                        <i class="fas fa-robot w-6"></i>
+                        <i class="fas fa-robot w-6 text-center"></i>
                         <span>COPD Prediction</span>
                     </a>
                     <a href="doctor-search.html" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-600 hover:text-white">
-                        <i class="fas fa-map-marker-alt w-6"></i>
+                        <i class="fas fa-map-marker-alt w-6 text-center"></i>
                         <span>Doctor Search</span>
                     </a>
                     <a href="whatsapp-agent.html" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-600 hover:text-white">
-                        <i class="fas fa-comments"></i>
+                        <i class="fas fa-comments w-6 text-center"></i>
                         <span>Chatbot</span>
                     </a>
                     <a href="settings.html" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-600 hover:text-white">
-                        <i class="fas fa-cog w-6"></i>
+                        <i class="fas fa-cog w-6 text-center"></i>
                         <span>Settings</span>
                     </a>
                 </nav>
@@ -203,7 +183,7 @@
             <!-- Logout Button -->
             <div class="absolute bottom-0 w-64 p-6 border-t bg-white">
                 <button onclick="logout()" class="flex items-center space-x-3 text-gray-600 hover:text-red-600 w-full">
-                    <i class="fas fa-sign-out-alt"></i>
+                    <i class="fas fa-sign-out-alt w-6 text-center"></i>
                     <span>Logout</span>
                 </button>
             </div>
@@ -217,26 +197,26 @@
                     <h1 class="text-3xl font-bold text-slate-900">COPD Risk Prediction</h1>
                     <p class="text-slate-600 mt-1">Add a chest X-ray and a few basic details. Takes about a minute.</p>
                 </div>
-                
-                <!-- Chest X-Ray Direct Gradio Interface -->
-<div class="bg-white rounded-xl shadow-sm p-6 mt-8">
-    <h2 class="text-xl font-bold text-gray-800 mb-2">1. Chest X-Ray Analysis (Faster R-CNN)</h2>
-    <p class="text-sm text-gray-500 mb-4">X-ray upload karein aur Submit dabakar seedha analysis dekhein.</p>
 
-    <div class="w-full overflow-hidden rounded-xl border border-gray-200">
-        <iframe
-            src="https://ayush-being-19-copd-care-api-cpu.hf.space"
-            frameborder="0"
-            class="w-full"
-            style="min-height: 620px; border: 0;"
-            loading="lazy"
-            allow="camera; clipboard-read; clipboard-write"
-        ></iframe>
-    </div>
-</div>
+                <!-- 1. Chest X-Ray Direct Gradio Interface -->
+                <div class="form-card p-6 mb-6">
+                    <h2 class="text-lg font-bold text-slate-900 mb-1">1. Chest X-Ray Analysis (Faster R-CNN)</h2>
+                    <p class="text-sm text-slate-500 mb-4">X-ray upload karein aur Submit dabakar seedha analysis dekhein.</p>
+
+                    <div class="w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+                        <iframe
+                            src="https://ayush-being-19-copd-care-api-cpu.hf.space"
+                            frameborder="0"
+                            class="w-full h-[650px] md:h-[620px] block"
+                            style="border: 0;"
+                            loading="lazy"
+                            allow="camera; clipboard-read; clipboard-write"
+                        ></iframe>
+                    </div>
+                </div>
+
                 <!-- ==================== FORM CONTAINER ==================== -->
                 <form id="predictionForm" onsubmit="predictRisk(event)" class="space-y-6">
-
 
                     <!-- 2. Basic details -->
                     <div class="form-card p-6 space-y-5">
@@ -314,7 +294,7 @@
                                 <div class="text-sm font-semibold text-slate-800">Work with dust, smoke or fumes?</div>
                                 <p class="text-xs text-slate-500 mt-0.5">Mining, construction, factory, farming, cooking on wood or coal fire, etc.</p>
                             </div>
-                            <label class="flex items-center gap-2.5 cursor-pointer">
+                            <label class="flex items-center gap-2.5 cursor-pointer flex-shrink-0">
                                 <div class="toggle-switch">
                                     <input type="checkbox" id="occupationalExposure">
                                     <span class="toggle-slider"></span>
@@ -326,7 +306,7 @@
 
                     <!-- 3. Optional Spirometry Collapsible Card -->
                     <details class="form-card spirometry-box p-6">
-                        <summary class="text-base font-bold text-slate-900 flex items-center">
+                        <summary class="text-base font-bold text-slate-900 flex items-center flex-wrap">
                             <span class="caret-icon">▶</span>
                             <span>Have a lung function (spirometry) report?</span>
                             <span class="font-normal text-slate-500 text-sm ml-1.5">(optional, improves accuracy)</span>
@@ -348,7 +328,7 @@
                     <!-- Submit Button -->
                     <div>
                         <button type="submit" id="predictBtn"
-                                class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 px-6 rounded-xl text-base shadow-sm transition flex items-center justify-center">
+                                class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 px-6 rounded-xl text-base shadow-sm transition flex items-center justify-center disabled:opacity-60">
                             <i class="fas fa-calculator mr-2"></i>Check my risk
                         </button>
                         <p class="text-center text-xs text-slate-500 mt-3">
@@ -363,142 +343,37 @@
         </div>
     </div>
 
-    <!-- Desktop Webcam Modal (for Take Photo) -->
-    <div id="cameraModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl">
-            <div class="flex items-center justify-between mb-3">
-                <h3 class="font-bold text-slate-900">Take Chest X-ray Photo</h3>
-                <button type="button" onclick="closeCameraModal()" class="text-slate-400 hover:text-slate-600 text-xl">×</button>
-            </div>
-            <video id="cameraVideo" autoplay playsinline class="w-full rounded-lg bg-black mb-4 max-h-72 object-cover"></video>
-            <canvas id="cameraCanvas" class="hidden"></canvas>
-            <div class="flex justify-end gap-3">
-                <button type="button" onclick="closeCameraModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm">Cancel</button>
-                <button type="button" onclick="capturePhoto()" class="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm">
-                    <i class="fas fa-camera mr-1.5"></i>Capture
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <script src="../js/codeApi.js"></script>
-    <script src="../js/prediction.js"></script>
     <script>
+        const API_BASE = (window.COPD_API_BASE_URL || 'https://copd-care-ai-1.onrender.com').replace(/\/$/, '');
+
         // ==================== AUTH CHECK ====================
-        const user = JSON.parse(localStorage.getItem('user'));
-        if (!user) {
+        let currentUser = null;
+        try {
+            currentUser = JSON.parse(localStorage.getItem('user') || 'null');
+        } catch (e) {
+            currentUser = null;
+        }
+
+        if (!currentUser) {
             window.location.href = 'login.html';
         } else {
-            const fullName = ((user.firstName || 'Bharat') + ' ' + (user.lastName || '')).trim();
-            document.getElementById('userName').textContent = fullName;
+            const first = currentUser.firstName || (currentUser.email ? currentUser.email.split('@')[0] : 'User');
+            const last = currentUser.lastName || '';
+            document.getElementById('userName').textContent = `${first} ${last}`.trim();
             document.getElementById('userInitials').textContent =
-                ((user.firstName || 'B')[0] + (user.lastName ? user.lastName[0] : '')).toUpperCase();
+                (first.charAt(0) + (last ? last.charAt(0) : '')).toUpperCase() || 'U';
         }
 
         function logout() {
+            localStorage.removeItem('firebaseLoggedIn');
             localStorage.removeItem('user');
             window.location.href = 'login.html';
         }
 
-        // ==================== X-RAY UPLOAD, DRAG & DROP, CAMERA ====================
-        let selectedXrayFile = null;
-        let activeStream = null;
-        const dropzone = document.getElementById('xrayDropzone');
-
-        ['dragenter', 'dragover'].forEach(evt => {
-            dropzone.addEventListener(evt, (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                dropzone.classList.add('drag-over');
-            });
-        });
-
-        ['dragleave', 'drop'].forEach(evt => {
-            dropzone.addEventListener(evt, (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                dropzone.classList.remove('drag-over');
-            });
-        });
-
-        dropzone.addEventListener('drop', (e) => {
-            const file = e.dataTransfer.files && e.dataTransfer.files[0];
-            if (file) handleXraySelect(file);
-        });
-
-        function handleXraySelect(file) {
-            if (!file) return;
-            if (!file.type.startsWith('image/')) {
-                alert('Please select a valid image file (JPG, PNG, or WebP).');
-                return;
-            }
-            if (file.size > 10 * 1024 * 1024) {
-                alert('Image size should be under 10 MB.');
-                return;
-            }
-            selectedXrayFile = file;
-
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                document.getElementById('xrayPreviewImg').src = e.target.result;
-                document.getElementById('xrayFileName').textContent = `${file.name} (${(file.size / 1024).toFixed(0)} KB)`;
-                document.getElementById('xrayEmptyState').classList.add('hidden');
-                document.getElementById('xrayPreviewBox').classList.remove('hidden');
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function clearXray() {
-            selectedXrayFile = null;
-            document.getElementById('xrayFileInput').value = '';
-            document.getElementById('xrayCameraInput').value = '';
-            document.getElementById('xrayPreviewImg').src = '';
-            document.getElementById('xrayPreviewBox').classList.add('hidden');
-            document.getElementById('xrayEmptyState').classList.remove('hidden');
-        }
-
-        async function openCameraOption() {
-            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-            if (isMobile || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                document.getElementById('xrayCameraInput').click();
-                return;
-            }
-            try {
-                activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-                const video = document.getElementById('cameraVideo');
-                video.srcObject = activeStream;
-                const modal = document.getElementById('cameraModal');
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            } catch (err) {
-                document.getElementById('xrayCameraInput').click();
-            }
-        }
-
-        function closeCameraModal() {
-            if (activeStream) {
-                activeStream.getTracks().forEach(t => t.stop());
-                activeStream = null;
-            }
-            const modal = document.getElementById('cameraModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function capturePhoto() {
-            const video = document.getElementById('cameraVideo');
-            const canvas = document.getElementById('cameraCanvas');
-            canvas.width = video.videoWidth || 640;
-            canvas.height = video.videoHeight || 480;
-            canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
-
-            canvas.toBlob((blob) => {
-                if (blob) {
-                    const file = new File([blob], 'chest-xray-photo.jpg', { type: 'image/jpeg' });
-                    handleXraySelect(file);
-                }
-                closeCameraModal();
-            }, 'image/jpeg', 0.9);
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, (c) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
         }
 
         // ==================== LIVE BMI & PACK-YEARS ====================
@@ -580,50 +455,27 @@
                 if (oxygen !== '') formData.append('oxygen', oxygen);
                 if (fev1Fvc !== '') formData.append('fev1Fvc', fev1Fvc);
                 if (fev1Percent !== '') formData.append('fev1', fev1Percent);
-                if (selectedXrayFile) formData.append('xray', selectedXrayFile);
 
-                let resultData;
-
-                if (selectedXrayFile && typeof window.predictCOPD === 'function') {
-                    const hfRaw = await window.predictCOPD(selectedXrayFile);
-                    const hf = Array.isArray(hfRaw) ? hfRaw[0] : hfRaw;
-                    const finding = hf?.finding ?? 'No finding';
-                    const confidence = Number(hf?.confidence ?? 0);
-                    const fallbackScore = (finding !== 'Normal' && finding !== 'No finding')
-                        ? (confidence || 65)
-                        : 15;
-
-                    resultData = {
-                        risk_score: fallbackScore,
-                        result: `${finding} (${confidence}% confidence)`,
-                        xray: {
-                            finding,
-                            confidence,
-                            detections: Array.isArray(hf?.detections) ? hf.detections : [],
-                            image_size: hf?.image_size ?? null
-                        }
-                    };
-                } else {
-                    const response = await fetch('https://copd-care-ai-1.onrender.com/predict', {
-                        method: 'POST',
-                        body: formData
-                    });
-                    resultData = await response.json().catch(() => ({}));
-                    if (!response.ok) {
-                        throw new Error(resultData.error || `Server error: ${response.status}`);
-                    }
+                const response = await fetch(`${API_BASE}/predict`, {
+                    method: 'POST',
+                    body: formData
+                });
+                const resultData = await response.json().catch(() => ({}));
+                if (!response.ok || resultData.error) {
+                    throw new Error(resultData.error || `Server error: ${response.status}`);
                 }
 
-                const riskScore = Number(resultData.risk_score ?? 0);
+                const riskScore = Math.max(0, Math.min(100, Number(resultData.risk_score ?? 0)));
                 const resultText = String(resultData.result || '');
-                const isHighRisk = resultText.includes('High') || riskScore >= 60;
-                const isMediumRisk = !isHighRisk && riskScore >= 35;
+                const serverLevel = String(resultData.risk_level || '').toLowerCase();
+                const isHighRisk = serverLevel === 'high' || resultText.includes('High') || riskScore >= 61;
+                const isMediumRisk = !isHighRisk && (serverLevel === 'moderate' || riskScore >= 31);
 
-                let riskLevel, riskCategory, badgeClass, riskDescription, recommendations;
+                let riskLevel, badgeClass, barColor, riskDescription, recommendations;
                 if (isHighRisk) {
                     riskLevel = 'High Risk';
-                    riskCategory = 'high';
                     badgeClass = 'bg-red-100 text-red-700 border-red-200';
+                    barColor = 'bg-red-600';
                     riskDescription = 'Immediate medical consultation with a pulmonologist is recommended.';
                     recommendations = [
                         'Consult a pulmonologist for formal spirometry & evaluation',
@@ -633,8 +485,8 @@
                     ];
                 } else if (isMediumRisk) {
                     riskLevel = 'Moderate Risk';
-                    riskCategory = 'medium';
                     badgeClass = 'bg-amber-100 text-amber-700 border-amber-200';
+                    barColor = 'bg-amber-500';
                     riskDescription = 'Early signs detected. Schedule a routine lung check-up soon.';
                     recommendations = [
                         'Book a preventive check-up with a chest specialist',
@@ -644,14 +496,30 @@
                     ];
                 } else {
                     riskLevel = 'Low Risk';
-                    riskCategory = 'low';
                     badgeClass = 'bg-green-100 text-green-700 border-green-200';
+                    barColor = 'bg-green-600';
                     riskDescription = 'No immediate high-risk indicators detected from the provided inputs.';
                     recommendations = [
                         'Continue avoiding smoking and air pollutants',
                         'Keep up regular physical activity and balanced nutrition',
                         'Recheck if new respiratory symptoms develop'
                     ];
+                }
+
+                // Dashboard sync ke liye save karo
+                try {
+                    const record = {
+                        success: true,
+                        riskScore: riskScore,
+                        riskLevel: riskLevel,
+                        recommendations: recommendations,
+                        timestamp: new Date().toISOString()
+                    };
+                    const key = currentUser && currentUser.uid ? `lastPrediction_${currentUser.uid}` : 'lastPrediction';
+                    localStorage.setItem(key, JSON.stringify(record));
+                    localStorage.setItem('lastPrediction', JSON.stringify(record));
+                } catch (e) {
+                    console.warn('Could not save prediction locally:', e);
                 }
 
                 const resultsEl = document.getElementById('results');
@@ -661,18 +529,21 @@
                         <div class="flex flex-wrap items-center justify-between gap-3">
                             <div>
                                 <div class="text-xs uppercase tracking-wide text-slate-500 font-semibold">Screening Result</div>
-                                <h3 class="text-2xl font-bold text-slate-900 mt-0.5">${riskLevel}</h3>
+                                <h3 class="text-2xl font-bold text-slate-900 mt-0.5">${escapeHtml(riskLevel)}</h3>
                             </div>
                             <span class="px-3.5 py-1.5 rounded-full text-sm font-semibold border ${badgeClass}">
-                                Score: ${riskScore}
+                                Score: ${riskScore}%
                             </span>
                         </div>
-                        <p class="text-sm text-slate-600">${riskDescription}</p>
-                        ${resultData.result ? `<div class="text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-lg p-3"><strong>Model summary:</strong> ${resultData.result}</div>` : ''}
+                        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${Math.max(2, riskScore)}%;"></div>
+                        </div>
+                        <p class="text-sm text-slate-600">${escapeHtml(riskDescription)}</p>
+                        ${resultData.result ? `<div class="text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-lg p-3"><strong>Model summary:</strong> ${escapeHtml(resultData.result)}</div>` : ''}
                         <div>
                             <h4 class="text-sm font-semibold text-slate-800 mb-2">Recommended next steps</h4>
                             <ul class="list-disc pl-5 space-y-1 text-sm text-slate-600">
-                                ${recommendations.map(item => `<li>${item}</li>`).join('')}
+                                ${recommendations.map(item => `<li>${escapeHtml(item)}</li>`).join('')}
                             </ul>
                         </div>
                     </div>
@@ -686,7 +557,8 @@
             }
         }
     </script>
-    <script type="module" src="../js/codeApi.js"></script>
-    <script src="../js/prediction.js"></script>
+
+    <!-- Mobile sidebar drawer toggle (☰ / ✕) -->
+    <script src="../js/responsive.js"></script>
 </body>
 </html>
