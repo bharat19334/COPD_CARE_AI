@@ -217,56 +217,26 @@
                     <h1 class="text-3xl font-bold text-slate-900">COPD Risk Prediction</h1>
                     <p class="text-slate-600 mt-1">Add a chest X-ray and a few basic details. Takes about a minute.</p>
                 </div>
+                
+                <!-- Chest X-Ray Direct Gradio Interface -->
+<div class="bg-white rounded-xl shadow-sm p-6 mt-8">
+    <h2 class="text-xl font-bold text-gray-800 mb-2">1. Chest X-Ray Analysis (Faster R-CNN)</h2>
+    <p class="text-sm text-gray-500 mb-4">X-ray upload karein aur Submit dabakar seedha analysis dekhein.</p>
 
+    <div class="w-full overflow-hidden rounded-xl border border-gray-200">
+        <iframe
+            src="https://ayush-being-19-copd-care-api-cpu.hf.space"
+            frameborder="0"
+            class="w-full"
+            style="min-height: 620px; border: 0;"
+            loading="lazy"
+            allow="camera; clipboard-read; clipboard-write"
+        ></iframe>
+    </div>
+</div>
                 <!-- ==================== FORM CONTAINER ==================== -->
                 <form id="predictionForm" onsubmit="predictRisk(event)" class="space-y-6">
 
-                    <!-- 1. Chest X-ray (optional) -->
-                    <div class="form-card p-6">
-                        <h2 class="text-lg font-bold text-slate-900">
-                            1. Chest X-ray <span class="font-normal text-slate-500 text-base">(optional)</span>
-                        </h2>
-                        <p class="text-sm text-slate-500 mt-1 mb-4">
-                            Upload an X-ray image or take a photo of the film. The image is checked in memory and not stored.
-                        </p>
-
-                        <!-- Dropzone -->
-                        <div id="xrayDropzone" class="xray-dropzone p-8 text-center">
-                            <div id="xrayEmptyState">
-                                <div class="text-slate-400 text-4xl mb-3">
-                                    <i class="fas fa-x-ray"></i>
-                                </div>
-                                <p class="text-slate-600 text-sm mb-4">Drag an image here, or choose an option</p>
-
-                                <div class="flex flex-wrap items-center justify-center gap-3">
-                                    <button type="button" onclick="document.getElementById('xrayFileInput').click()"
-                                            class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-5 py-2.5 rounded-lg text-sm transition inline-flex items-center">
-                                        <i class="fas fa-upload mr-2"></i>Upload X-ray
-                                    </button>
-                                    <button type="button" onclick="openCameraOption()"
-                                            class="bg-slate-800 hover:bg-slate-900 text-white font-medium px-5 py-2.5 rounded-lg text-sm transition inline-flex items-center">
-                                        <i class="fas fa-camera mr-2"></i>Take photo
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Selected Image Preview -->
-                            <div id="xrayPreviewBox" class="hidden">
-                                <img id="xrayPreviewImg" src="" alt="Chest X-ray preview"
-                                     class="max-h-56 mx-auto rounded-lg shadow-sm border border-slate-200 mb-3 object-contain bg-black">
-                                <div class="flex items-center justify-center gap-3 text-sm">
-                                    <span id="xrayFileName" class="font-medium text-slate-700"></span>
-                                    <button type="button" onclick="clearXray()"
-                                            class="text-red-600 hover:text-red-700 font-medium underline">
-                                        Remove
-                                    </button>
-                                </div>
-                            </div>
-
-                            <input type="file" id="xrayFileInput" accept="image/*" class="hidden" onchange="handleXraySelect(this.files[0])">
-                            <input type="file" id="xrayCameraInput" accept="image/*" capture="environment" class="hidden" onchange="handleXraySelect(this.files[0])">
-                        </div>
-                    </div>
 
                     <!-- 2. Basic details -->
                     <div class="form-card p-6 space-y-5">
