@@ -1,0 +1,12 @@
+# Backend Python files & ML models Vercel par upload nahi honge
+*.py
+*.pkl
+*.pth
+requirements.txt
+Procfile
+runtime.txt
+.env
+.gitattributes
+__pycache__/
+venv/
+.venv/
